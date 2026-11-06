@@ -268,3 +268,24 @@ test("radar_chart shows an axis tooltip on keyboard focus", async () => {
     });
     expect(s).toEqual({ isAxis: true, label: "Talent pool: Lisbon 70, Berlin 88, Toronto 75, Austin 65", tip: "1", row: "visible" });
 });
+
+test("a table-polished header sticks to the page inside table-wrap", async () => {
+    const top = await page.evaluate(() => {
+        const th = document.getElementById("tw-th")!;
+        const wrap = document.getElementById("tw")!;
+        window.scrollTo({ top: wrap.getBoundingClientRect().top + window.scrollY + 500, behavior: "instant" });
+        const top = th.getBoundingClientRect().top;
+        window.scrollTo({ top: 0, behavior: "instant" });
+        return top;
+    });
+    expect(top).toBe(0);
+});
+
+test("table-wrap overflow-x-auto still scrolls a wide table", async () => {
+    const x = await page.evaluate(() => {
+        const e = document.getElementById("tw-x")!;
+        e.scrollLeft = 100;
+        return { scrolled: e.scrollLeft, overflowX: getComputedStyle(e).overflowX };
+    });
+    expect(x).toEqual({ scrolled: 100, overflowX: "auto" });
+});

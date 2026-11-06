@@ -1860,7 +1860,7 @@
 @utility toast-auto {
     max-height: 20rem;
     animation:
-        oxidt-toast-in 0.4s cubic-bezier(0.21, 1.02, 0.73, 1),
+        oxidt-toast-in 0.4s cubic-bezier(0.21, 1, 0.73, 1),
         oxidt-toast-out 0.25s ease-in var(--toast-delay, 5s) forwards;
 
     &:is(:hover, :focus-within) {
@@ -1874,7 +1874,7 @@
 
 /* Slide-in only, for toasts that stay until closed. */
 @utility toast-enter {
-    animation: oxidt-toast-in 0.4s cubic-bezier(0.21, 1.02, 0.73, 1);
+    animation: oxidt-toast-in 0.4s cubic-bezier(0.21, 1, 0.73, 1);
 
     @media (prefers-reduced-motion: reduce) {
         animation: none;

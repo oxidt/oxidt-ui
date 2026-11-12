@@ -1,5 +1,6 @@
 use topcoat::{
     Result,
+    context::Cx,
     view::{Attributes, Child, View, class, component, view},
 };
 
@@ -29,6 +30,7 @@ use topcoat::{
 /// ```
 #[component]
 pub async fn modal(
+    cx: &Cx,
     id: &str,
     #[default] open: bool,
     #[default] mut attrs: Attributes,
@@ -66,6 +68,7 @@ const CLOSE_FALLBACK: &str = "if(!('commandForElement' in HTMLButtonElement.prot
 /// ```
 #[component]
 pub async fn modal_trigger(
+    cx: &Cx,
     target: &str,
     #[default] mut attrs: Attributes,
     #[default] child: Child<'_>,
@@ -92,6 +95,7 @@ pub async fn modal_trigger(
 /// forwarded to the `<button>`, with extra classes added to its classes.
 #[component]
 pub async fn modal_close(
+    cx: &Cx,
     target: &str,
     #[default] mut attrs: Attributes,
     #[default] child: Child<'_>,
@@ -113,6 +117,7 @@ pub async fn modal_close(
 /// The row of actions at the bottom of a [`modal`], aligned to the end.
 #[component]
 pub async fn modal_action(
+    cx: &Cx,
     #[default] mut attrs: Attributes,
     #[default] child: Child<'_>,
 ) -> Result<impl View> {

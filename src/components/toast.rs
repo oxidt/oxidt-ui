@@ -1,5 +1,6 @@
 use topcoat::{
     Result,
+    context::Cx,
     view::{Attributes, Child, StaticClass, View, class, component, view},
 };
 
@@ -56,6 +57,7 @@ const TOAST: StaticClass = class!("alert alert-soft max-w-md shadow-lg");
 /// ```
 #[component]
 pub async fn toaster(
+    cx: &Cx,
     #[default] mut attrs: Attributes,
     #[default] child: Child<'_>,
 ) -> Result<impl View> {
@@ -81,6 +83,7 @@ pub async fn toaster(
 /// ```
 #[component]
 pub async fn toast(
+    cx: &Cx,
     #[default] tone: ToastTone,
     #[default] mut attrs: Attributes,
     #[default] child: Child<'_>,

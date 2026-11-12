@@ -1,5 +1,6 @@
 use topcoat::{
     Result,
+    context::Cx,
     view::{Attributes, Child, View, class, component, view},
 };
 
@@ -20,6 +21,7 @@ use topcoat::{
 /// ```
 #[component]
 pub async fn empty_state(
+    cx: &Cx,
     title: &str,
     #[default] mut attrs: Attributes,
     #[default] child: Child<'_>,

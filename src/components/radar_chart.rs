@@ -2,6 +2,7 @@ use std::f64::consts::{FRAC_PI_2, TAU};
 
 use topcoat::{
     Result,
+    context::Cx,
     view::{Attributes, View, class, component, view},
 };
 
@@ -43,6 +44,7 @@ pub const MAX_COMPARISONS: usize = 6;
 /// ```
 #[component]
 pub async fn radar_chart(
+    cx: &Cx,
     id: &str,
     axes: &[&str],
     base: &RadarSeries,

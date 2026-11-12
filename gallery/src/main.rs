@@ -7,6 +7,7 @@
 use topcoat::{
     Result,
     asset::{Asset, AssetBundle, RouterBuilderAssetExt},
+    context::Cx,
     router::{module_router, page},
     view::{View, component, view},
 };
@@ -49,7 +50,7 @@ async fn main() {
 }
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <!DOCTYPE html>
         <html lang="en" data-theme="light">
@@ -94,7 +95,7 @@ async fn home() -> Result<impl View> {
 
 /// Every demo, in one theme.
 #[component]
-async fn themed(theme: &str) -> Result<impl View> {
+async fn themed(cx: &Cx, theme: &str) -> Result<impl View> {
     let daily = series(30, 420, 7);
     let hourly = series(24, 60, 3);
     let monthly = series(12, 9_000, 11);
@@ -177,7 +178,12 @@ async fn themed(theme: &str) -> Result<impl View> {
 
 /// A titled card around one example.
 #[component]
-pub async fn demo(title: &str, note: &str, child: topcoat::view::Child<'_>) -> Result<impl View> {
+pub async fn demo(
+    cx: &Cx,
+    title: &str,
+    note: &str,
+    child: topcoat::view::Child<'_>,
+) -> Result<impl View> {
     Ok(view! {
         <div class="card card-elevated bg-base-100">
             <div class="card-body p-5">

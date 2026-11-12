@@ -4,6 +4,7 @@
 
 use topcoat::{
     Result,
+    context::Cx,
     view::{View, attributes, component, view},
 };
 
@@ -20,7 +21,7 @@ const LONG_TEXT: &str = "The export of 48,213 events from the Lisbon office proj
 
 /// The states demos, in one theme.
 #[component]
-pub async fn states(theme: &str) -> Result<impl View> {
+pub async fn states(cx: &Cx, theme: &str) -> Result<impl View> {
     let point = |label: &str, front: i64, back: i64| ChartPoint {
         label: label.into(),
         front,

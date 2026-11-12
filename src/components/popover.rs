@@ -1,5 +1,6 @@
 use topcoat::{
     Result,
+    context::Cx,
     view::{AttributeValue, Attributes, Child, View, class, component, view},
 };
 
@@ -26,6 +27,7 @@ fn merge_style(own: String, theirs: Option<AttributeValue>) -> String {
 /// ```
 #[component]
 pub async fn popover_trigger(
+    cx: &Cx,
     target: &str,
     #[default] mut attrs: Attributes,
     #[default] child: Child<'_>,
@@ -66,6 +68,7 @@ pub async fn popover_trigger(
 /// ```
 #[component]
 pub async fn popover(
+    cx: &Cx,
     id: &str,
     #[default] mut attrs: Attributes,
     #[default] child: Child<'_>,

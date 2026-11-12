@@ -53,11 +53,11 @@ Overlays need no script in current browsers:
 
 ```toml
 [dependencies]
-topcoat = { version = "=0.10.0", features = ["ui", "tailwind"] }
+topcoat = { version = "=0.12.1", features = ["ui", "tailwind"] }
 oxidt-ui = { git = "https://github.com/oxidt/oxidt-ui", tag = "v0.2.3" }
 
 [build-dependencies]
-topcoat = { version = "=0.10.0", default-features = false, features = ["tailwind"] }
+topcoat = { version = "=0.12.1", default-features = false, features = ["tailwind"] }
 ```
 
 oxidt-ui's build script hands its theme path to the app's build script as

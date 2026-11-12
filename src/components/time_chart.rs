@@ -1,5 +1,6 @@
 use topcoat::{
     Result,
+    context::Cx,
     view::{Attributes, View, class, component, view},
 };
 
@@ -54,6 +55,7 @@ const H: f64 = 240.0;
 /// ```
 #[component]
 pub async fn time_chart(
+    cx: &Cx,
     points: &[ChartPoint],
     front_name: &str,
     back_name: &str,

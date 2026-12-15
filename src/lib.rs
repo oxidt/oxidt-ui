@@ -7,6 +7,8 @@
 //! Component sources compile as test modules so changes are checked before
 //! installation.
 
+pub use oxidt_icons::svg as icons;
+
 #[cfg(test)]
 #[allow(dead_code)]
 mod components;

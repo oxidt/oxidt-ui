@@ -10,6 +10,7 @@ description = "A local page that renders oxidt-ui's components with sample data"
 [workspace]
 
 [dependencies]
+oxidt-ui = { path = ".." }
 topcoat = { version = "=0.12.1", features = ["tailwind"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 

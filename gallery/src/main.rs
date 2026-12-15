@@ -123,6 +123,26 @@ async fn themed(cx: &Cx, theme: &str) -> Result<impl View> {
             <p class="text-xs uppercase tracking-widest text-base-content/50">
                 (theme)
             </p>
+            <details class="rounded-box border border-base-300 p-4">
+                <summary class="cursor-pointer font-medium">"Oxidt icons"</summary>
+                <div
+                    class="mt-4 grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] gap-y-4"
+                >
+                    for &(name, body) in oxidt_ui::icons::ALL {
+                        <div class="grid justify-items-center gap-1">
+                            <svg
+                                viewBox="0 0 20 20"
+                                width="20"
+                                height="20"
+                                aria-hidden="true"
+                            >
+                                (topcoat::view::Unescaped::new_unchecked(body))
+                            </svg>
+                            <span class="text-xs text-base-content/70">(name)</span>
+                        </div>
+                    }
+                </div>
+            </details>
             demo(
                 title: "time_chart · bars",
                 note: "Last 30 days. The last day is still filling, so it is lighter.",

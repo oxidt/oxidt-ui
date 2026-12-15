@@ -5,6 +5,10 @@ component classes compiled by the standalone Tailwind CLI. No Node, no
 `node_modules`, no daisyUI. Plus a Topcoat UI registry of Rust components built
 on those classes.
 
+- [Oxidt Icons](https://github.com/oxidt/oxidt-icons) are original SVGs on a 20 × 20 grid. Use
+  `oxidt_ui::icons::TABLE` for the SVG body, or iterate `oxidt_ui::icons::ALL`
+  for the names and bodies. Set `viewBox="0 0 20 20"` on the parent SVG.
+  The paths inherit text colour. The gallery shows the set in both themes.
 - `theme/oxidt.css`: the entry point. It imports
   - `tokens.css`: colours, radii and fonts under daisyUI's names (`base-100`,
     `primary-content`…), light and `[data-theme="dark"]`

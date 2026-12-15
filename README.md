@@ -58,7 +58,7 @@ Overlays need no script in current browsers:
 ```toml
 [dependencies]
 topcoat = { version = "=0.12.1", features = ["ui", "tailwind"] }
-oxidt-ui = { git = "https://github.com/oxidt/oxidt-ui", tag = "v0.3.0" }
+oxidt-ui = { git = "https://github.com/oxidt/oxidt-ui", tag = "v0.3.1" }
 
 [build-dependencies]
 topcoat = { version = "=0.12.1", default-features = false, features = ["tailwind"] }

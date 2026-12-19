@@ -289,3 +289,10 @@ test("table-wrap overflow-x-auto still scrolls a wide table", async () => {
     });
     expect(x).toEqual({ scrolled: 100, overflowX: "auto" });
 });
+
+test("inline controls sit centred on the text beside them", async () => {
+    const align = await page.evaluate(() =>
+        ["in-btn", "in-select", "in-file", "in-area"].map((id) => getComputedStyle(document.getElementById(id)!).verticalAlign),
+    );
+    expect(align).toEqual(["middle", "middle", "middle", "middle"]);
+});

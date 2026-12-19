@@ -19,6 +19,7 @@
 @utility btn {
     @layer oxidt {
         display: inline-flex;
+        vertical-align: middle;
         flex-shrink: 0;
         align-items: center;
         justify-content: center;
@@ -442,6 +443,7 @@
 @utility select {
     @layer oxidt {
         display: inline-flex;
+        vertical-align: middle;
         flex-shrink: 1;
         align-items: center;
         width: clamp(3rem, 20rem, 100%);
@@ -484,6 +486,7 @@
 
 @utility textarea {
     @layer oxidt {
+        vertical-align: middle;
         width: clamp(3rem, 20rem, 100%);
         min-height: 5rem;
         padding: 0.5rem 0.75rem;
@@ -520,6 +523,7 @@
 @utility file-input {
     @layer oxidt {
         display: inline-flex;
+        vertical-align: middle;
         align-items: center;
         width: clamp(3rem, 20rem, 100%);
         height: var(--field-h, 2.5rem);
